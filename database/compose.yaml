@@ -7,7 +7,7 @@ services:
 
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: schedule
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: schedule
 
     ports:
@@ -17,7 +17,7 @@ services:
       - ./data:/var/lib/postgresql/data
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d monogatari"]
+      test: ["CMD-SHELL", "pg_isready -U admin -d schedule"]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -8,5 +8,5 @@ CREATE TABLE releases (
   cover_url TEXT CHECK (btrim(cover_url) <> ''),
   description TEXT,
   notes TEXT,
-  release_configurations_id BIGINT REFERENCES release_configurations(id)
+  release_configuration_id BIGINT REFERENCES release_configurations(id)
 );

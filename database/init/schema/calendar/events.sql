@@ -8,6 +8,7 @@ CREATE TABLE events (
   location   TEXT        NOT NULL CHECK (btrim(location) <> ''),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  status_id  BIGINT NOT NULL REFERENCES event_status(id),
 
   CHECK (starts_at < ends_at)
 );

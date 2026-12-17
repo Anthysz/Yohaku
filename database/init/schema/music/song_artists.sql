@@ -4,5 +4,5 @@ CREATE TABLE song_artists (
   role BIGINT NOT NULL REFERENCES roles(id),
   song_id BIGINT NOT NULL REFERENCES songs(id),
   
-  PRIMARY KEY (person_id, role)
+  PRIMARY KEY (person_id, role, song_id)
 );

@@ -1,0 +1,4 @@
+CREATE TABLE event_status (
+  event_id BIGINT NOT NULL PRIMARY KEY,
+  status TEXT NOT NULL UNIQUE
+);

@@ -2,7 +2,7 @@
 CREATE TABLE event_participants (
   event_id   BIGINT NOT NULL REFERENCES events(id),
   person_id  BIGINT NOT NULL REFERENCES people(id),
-  role       TEXT   NOT NULL CHECK (btrim(role) <> ''),
+  role_id    BIGINT NOT NULL REFERENCES roles(id),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
