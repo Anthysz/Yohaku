@@ -37,7 +37,7 @@ and help creative teams maintain a sustainable working environment.
 ## Technology Stack
 
 | Component | Technology |
-|-----------|------------|
+| ----------- | ------------ |
 | Frontend | Next.js, TypeScript |
 | Backend | Next.js |
 | Database | PostgreSQL |
@@ -89,6 +89,36 @@ See [LICENSE](LICENSE) for details.
 
 This is an independent open-source project and is not officially
 affiliated with any entertainment company or artist.
+
+## Contributing
+
+Contributions to Yohaku are welcome, whether through bug reports,
+feature suggestions, documentation improvements, or code contributions.
+
+Before contributing, please read the [Contributing Guidelines](./CONTRIBUTING.md)
+for information about the development workflow, commit conventions,
+and pull request requirements.
+
+### Getting Started
+
+1. Fork the repository.
+2. Create a new branch from `dev`.
+3. Implement and test your changes.
+4. Commit your changes following the Conventional Commits specification.
+5. Open a pull request targeting the `dev` branch.
+
+### Branches
+
+| Branch | Purpose |
+| -------- | --------- |
+| `main` | Stable releases |
+| `dev` | Active development |
+
+### AI-Assisted Development
+
+AI-assisted development is permitted. Contributors are responsible for
+reviewing, understanding, and verifying all submitted code, regardless
+of how it was produced.
 
 ## AI Usage Disclosure
 

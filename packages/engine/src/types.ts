@@ -9,23 +9,25 @@ export const CALENDAR_STATUSES = [
 
 export type CalendarStatus = (typeof CALENDAR_STATUSES)[number];
 
-export type ValidationErrorCode =
+export const VALIDATION_ERROR_CODES = [
   // Time
-  | "INVALID_START_TIME"
-  | "INVALID_END_TIME"
-  | "INVALID_TIME_RANGE"
+  "INVALID_START_TIME",
+  "INVALID_END_TIME",
+  "INVALID_TIME_RANGE",
 
   // Participants
-  | "EMPTY_PERSON_ID"
-  | "EMPTY_ROLE_ID"
-  | "DUPLICATE_PARTICIPANT"
+  "EMPTY_PERSON_ID",
+  "EMPTY_ROLE_ID",
+  "DUPLICATE_PARTICIPANT",
 
   // Events
-  | "EMPTY_EVENT_ID"
-  | "EMPTY_EVENT_NAME"
-  | "EMPTY_LOCATION"
-  | "INVALID_STATUS";
+  "EMPTY_EVENT_ID",
+  "EMPTY_EVENT_NAME",
+  "EMPTY_LOCATION",
+  "INVALID_STATUS"
+] as const;
 
+export type ValidationErrorCode = (typeof VALIDATION_ERROR_CODES)[number];
 export interface ValidationError {
   code: ValidationErrorCode;
   message: string;
