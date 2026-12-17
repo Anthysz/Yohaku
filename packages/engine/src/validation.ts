@@ -5,7 +5,7 @@ import type {
   Participant,
   TimeRange,
   ValidationError
-} from "./types";
+} from "./types.js";
 
 export function validateTimeRange(
   range: TimeRange,

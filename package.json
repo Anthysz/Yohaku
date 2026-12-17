@@ -3,12 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "pnpm run build:engine && next dev",
+    "build": "pnpm run build:engine && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:engine": "pnpm --filter @yohaku/engine build",
+    "typecheck": "pnpm run build:engine && next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@yohaku/engine": "workspace:*",
     "next": "16.5.1",
     "pg": "^8.23.1",
     "react": "19.3.1",
@@ -17,6 +20,7 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
@@ -24,5 +28,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.29.0"
 }
