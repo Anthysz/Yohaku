@@ -13,6 +13,21 @@ rehearsals, live performances, meetings, and other commitments.
 Yohaku aims to simplify scheduling, reduce administrative workloads,
 and help creative teams maintain a sustainable working environment.
 
+The name Yohaku (余白) represents the concept of negative space —
+the intentional room left for creativity, rest, and personal well-being.
+
+### About the Project
+
+Yohaku is my first major software engineering and full-stack development project as a computer
+science student. Development began during my first semester as an
+opportunity to explore full-stack development, software architecture,
+and database design while building something meaningful for artists
+and creative teams.
+
+As I continue learning, the project will evolve alongside my
+understanding of software engineering. Feedback, constructive
+criticism, and contributions are always welcome.
+
 ## Features
 
 ### Implemented
