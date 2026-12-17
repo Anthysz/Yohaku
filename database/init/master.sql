@@ -34,4 +34,6 @@ BEGIN;
 \ir ./schema/music/song_artists.sql
 \ir ./schema/music/song_genres.sql
 
+\ir ./schema/history/change_history.sql
+
 COMMIT;
