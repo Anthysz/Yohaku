@@ -1,13 +1,15 @@
-
 services:
   postgres:
     image: postgres:17
     container_name: postgresql
     restart: unless-stopped
 
+    # Relative to database/compose.yaml. The root .env must set POSTGRES_PASSWORD.
+    # Do not redeclare the password under environment, which overrides env_file.
+    env_file:
+      - ../.env
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: schedule
 
     ports:
@@ -17,7 +19,7 @@ services:
       - ./data:/var/lib/postgresql/data
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d schedule"]
+      test: ["CMD", "pg_isready", "-U", "admin", "-d", "schedule"]
       interval: 10s
       timeout: 5s
       retries: 5

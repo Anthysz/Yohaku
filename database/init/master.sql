@@ -22,6 +22,7 @@ BEGIN;
 \ir ./schema/teams/team_members.sql
 
 -- Calendar
+\ir ./schema/calendar/event_status.sql
 \ir ./schema/calendar/events.sql
 \ir ./schema/calendar/event_participants.sql
 

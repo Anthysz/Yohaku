@@ -1,5 +1,9 @@
--- Calendar seed for the nine-table Artist Schedule Guardian schema.
--- Run after master.sql. Requires people, artists, events and event_participants.
+-- Yohaku dev | PostgreSQL calendar and music demo data
+-- Run against the initialized development schema with psql -v ON_ERROR_STOP=1.
+-- The demo uses Completed for historical events and Performer for live credits.
+-- No production dates were provided. The required songs.produced_date defaults
+-- to insertion time. Treat that field as a placeholder for these demo songs.
+-- Keep the first line of additional_notes unchanged for repeatable song imports.
 -- Matching stage names and event name/start pairs must be unambiguous.
 -- Existing profiles and events are left unchanged. Missing participant links are added.
 -- Source times use JST. End times may be estimates. Track lists go into events.description.
@@ -16,11 +20,14 @@
 --       https://kamitsubaki.jp/event/2024/04/09/3017/
 --   幸祜 PLAYER setlist/event: https://kamitsubaki-wiki.net/2024/04/14/%E5%B9%B8%E7%A5%9C/
 --       https://kamitsubaki.jp/news/2021/10/26/927/
---   Debut dates: official artist sites and Z-aN artist bios; listed in seed comments below.
+--   Debut dates: official artist sites and Z-aN artist bios.
 
 BEGIN;
 SET LOCAL search_path = pg_temp, public;
 SET LOCAL TIME ZONE 'Asia/Tokyo';
+
+INSERT INTO public.roles (name) VALUES ('Performer') ON CONFLICT (name) DO NOTHING;
+INSERT INTO public.event_status (status) VALUES ('Completed') ON CONFLICT (status) DO NOTHING;
 
 -- Temporary lookup tables disappear at commit.
 CREATE TEMP TABLE seed_artists (
@@ -692,9 +699,262 @@ INSERT INTO seed_performers VALUES
   ('KOKO-PLAYER1', 18, '幸祜'),
   ('KOKO-PLAYER1', 19, '幸祜');
 
+CREATE TEMP TABLE seed_song_credits (
+    code text REFERENCES seed_songs, stage_name text REFERENCES seed_artists,
+    PRIMARY KEY (code, stage_name)
+) ON COMMIT DROP;
+
+INSERT INTO seed_song_credits VALUES
+  ('Q0001', 'ヰ世界情緒'),
+  ('Q0002', 'ヰ世界情緒'),
+  ('Q0003', 'ヰ世界情緒'),
+  ('Q0004', 'ヰ世界情緒'),
+  ('Q0005', 'ヰ世界情緒'),
+  ('Q0006', 'ヰ世界情緒'),
+  ('Q0007', 'ヰ世界情緒'),
+  ('Q0008', 'ヰ世界情緒'),
+  ('Q0009', 'ヰ世界情緒'),
+  ('Q0010', 'ヰ世界情緒'),
+  ('Q0011', 'ヰ世界情緒'),
+  ('Q0012', 'ヰ世界情緒'),
+  ('Q0013', 'ヰ世界情緒'),
+  ('Q0014', 'ヰ世界情緒'),
+  ('Q0015', 'ヰ世界情緒'),
+  ('Q0016', 'ヰ世界情緒'),
+  ('Q0017', 'ヰ世界情緒'),
+  ('Q0018', 'ヰ世界情緒'),
+  ('Q0019', 'ヰ世界情緒'),
+  ('Q0020', 'ヰ世界情緒'),
+  ('Q0021', 'ヰ世界情緒'),
+  ('Q0022', 'ヰ世界情緒'),
+  ('Q0023', 'ヰ世界情緒'),
+  ('Q0024', 'ヰ世界情緒'),
+  ('Q0025', 'ヰ世界情緒'),
+  ('Q0026', 'ヰ世界情緒'),
+  ('Q0027', 'ヰ世界情緒'),
+  ('Q0028', 'ヰ世界情緒'),
+  ('Q0029', 'ヰ世界情緒'),
+  ('Q0030', 'ヰ世界情緒'),
+  ('Q0031', 'ヰ世界情緒'),
+  ('Q0032', 'ヰ世界情緒'),
+  ('Q0033', 'ヰ世界情緒'),
+  ('Q0034', 'ヰ世界情緒'),
+  ('Q0035', 'ヰ世界情緒'),
+  ('Q0036', 'ヰ世界情緒'),
+  ('Q0037', 'ヰ世界情緒'),
+  ('Q0038', 'ヰ世界情緒'),
+  ('Q0039', 'ヰ世界情緒'),
+  ('Q0040', 'ヰ世界情緒'),
+  ('Q0041', 'ヰ世界情緒'),
+  ('Q0042', 'ヰ世界情緒'),
+  ('Q0043', 'ヰ世界情緒'),
+  ('Q0044', 'ヰ世界情緒'),
+  ('Q0045', 'ヰ世界情緒'),
+  ('Q0045', '幸祜'),
+  ('Q0045', '春猿火'),
+  ('Q0045', '理芽'),
+  ('Q0045', '花譜'),
+  ('Q0046', 'ヰ世界情緒'),
+  ('Q0046', '幸祜'),
+  ('Q0046', '春猿火'),
+  ('Q0046', '理芽'),
+  ('Q0046', '花譜'),
+  ('Q0047', 'ヰ世界情緒'),
+  ('Q0047', '幸祜'),
+  ('Q0047', '春猿火'),
+  ('Q0047', '理芽'),
+  ('Q0047', '花譜'),
+  ('Q0048', 'ヰ世界情緒'),
+  ('Q0048', '幸祜'),
+  ('Q0048', '春猿火'),
+  ('Q0048', '理芽'),
+  ('Q0048', '花譜'),
+  ('Q0049', 'ヰ世界情緒'),
+  ('Q0049', '幸祜'),
+  ('Q0049', '春猿火'),
+  ('Q0049', '理芽'),
+  ('Q0049', '花譜'),
+  ('Q0050', 'ヰ世界情緒'),
+  ('Q0050', '幸祜'),
+  ('Q0050', '春猿火'),
+  ('Q0050', '理芽'),
+  ('Q0050', '花譜'),
+  ('Q0051', 'ヰ世界情緒'),
+  ('Q0051', '幸祜'),
+  ('Q0051', '春猿火'),
+  ('Q0051', '理芽'),
+  ('Q0051', '花譜'),
+  ('Q0052', '理芽'),
+  ('Q0052', '花譜'),
+  ('Q0053', '幸祜'),
+  ('Q0053', '理芽'),
+  ('Q0054', 'ヰ世界情緒'),
+  ('Q0054', '理芽'),
+  ('Q0055', '春猿火'),
+  ('Q0055', '理芽'),
+  ('Q0056', 'ヰ世界情緒'),
+  ('Q0056', '幸祜'),
+  ('Q0056', '春猿火'),
+  ('Q0056', '理芽'),
+  ('Q0056', '花譜'),
+  ('Q0057', '幸祜'),
+  ('Q0058', '理芽'),
+  ('Q0059', '春猿火'),
+  ('Q0060', '花譜'),
+  ('Q0061', 'ヰ世界情緒'),
+  ('Q0061', '幸祜'),
+  ('Q0061', '春猿火'),
+  ('Q0061', '理芽'),
+  ('Q0061', '花譜'),
+  ('Q0062', 'ヰ世界情緒'),
+  ('Q0062', '幸祜'),
+  ('Q0062', '春猿火'),
+  ('Q0062', '理芽'),
+  ('Q0062', '花譜'),
+  ('Q0063', '理芽'),
+  ('Q0064', '幸祜'),
+  ('Q0065', '春猿火'),
+  ('Q0066', '花譜'),
+  ('Q0067', 'ヰ世界情緒'),
+  ('Q0067', '幸祜'),
+  ('Q0067', '春猿火'),
+  ('Q0067', '理芽'),
+  ('Q0067', '花譜'),
+  ('Q0068', 'ヰ世界情緒'),
+  ('Q0068', '幸祜'),
+  ('Q0068', '春猿火'),
+  ('Q0068', '理芽'),
+  ('Q0068', '花譜'),
+  ('Q0069', 'ヰ世界情緒'),
+  ('Q0069', '幸祜'),
+  ('Q0069', '春猿火'),
+  ('Q0069', '理芽'),
+  ('Q0069', '花譜'),
+  ('Q0070', 'ヰ世界情緒'),
+  ('Q0070', '幸祜'),
+  ('Q0070', '春猿火'),
+  ('Q0070', '理芽'),
+  ('Q0070', '花譜'),
+  ('Q0071', 'ヰ世界情緒'),
+  ('Q0071', '幸祜'),
+  ('Q0071', '春猿火'),
+  ('Q0071', '理芽'),
+  ('Q0071', '花譜'),
+  ('Q0072', 'ヰ世界情緒'),
+  ('Q0072', '幸祜'),
+  ('Q0072', '春猿火'),
+  ('Q0072', '理芽'),
+  ('Q0072', '花譜'),
+  ('Q0073', 'ヰ世界情緒'),
+  ('Q0073', '幸祜'),
+  ('Q0073', '春猿火'),
+  ('Q0073', '理芽'),
+  ('Q0073', '花譜'),
+  ('Q0074', '花譜'),
+  ('Q0075', '花譜'),
+  ('Q0076', '花譜'),
+  ('Q0077', '花譜'),
+  ('Q0078', '花譜'),
+  ('Q0079', '花譜'),
+  ('Q0080', '花譜'),
+  ('Q0081', '花譜'),
+  ('Q0082', '花譜'),
+  ('Q0083', '花譜'),
+  ('Q0084', '花譜'),
+  ('Q0085', '花譜'),
+  ('Q0086', '花譜'),
+  ('Q0087', '花譜'),
+  ('Q0088', '花譜'),
+  ('Q0089', '花譜'),
+  ('Q0090', '花譜'),
+  ('Q0091', 'ヰ世界情緒'),
+  ('Q0091', '花譜'),
+  ('Q0092', '春猿火'),
+  ('Q0092', '花譜'),
+  ('Q0093', '幸祜'),
+  ('Q0093', '花譜'),
+  ('Q0094', '花譜'),
+  ('Q0095', '花譜'),
+  ('Q0096', '花譜'),
+  ('Q0097', '花譜'),
+  ('Q0098', '花譜'),
+  ('Q0099', '花譜'),
+  ('Q0100', '花譜'),
+  ('Q0101', '理芽'),
+  ('Q0102', '理芽'),
+  ('Q0103', '理芽'),
+  ('Q0104', '理芽'),
+  ('Q0105', '理芽'),
+  ('Q0106', '理芽'),
+  ('Q0107', '理芽'),
+  ('Q0108', '理芽'),
+  ('Q0109', '理芽'),
+  ('Q0110', '理芽'),
+  ('Q0111', '理芽'),
+  ('Q0112', '理芽'),
+  ('Q0113', '理芽'),
+  ('Q0114', '理芽'),
+  ('Q0115', '理芽'),
+  ('Q0116', '理芽'),
+  ('Q0117', '理芽'),
+  ('Q0118', '理芽'),
+  ('Q0119', '理芽'),
+  ('Q0120', '理芽'),
+  ('Q0121', '理芽'),
+  ('Q0122', '理芽'),
+  ('Q0123', '理芽'),
+  ('Q0124', '理芽'),
+  ('Q0125', '春猿火'),
+  ('Q0126', '春猿火'),
+  ('Q0127', '春猿火'),
+  ('Q0128', '春猿火'),
+  ('Q0129', '春猿火'),
+  ('Q0130', '春猿火'),
+  ('Q0131', '春猿火'),
+  ('Q0132', '春猿火'),
+  ('Q0133', '春猿火'),
+  ('Q0134', '春猿火'),
+  ('Q0135', '春猿火'),
+  ('Q0136', '春猿火'),
+  ('Q0137', '春猿火'),
+  ('Q0138', '春猿火'),
+  ('Q0139', '春猿火'),
+  ('Q0140', '春猿火'),
+  ('Q0141', '春猿火'),
+  ('Q0142', '春猿火'),
+  ('Q0143', 'ヰ世界情緒'),
+  ('Q0143', '春猿火'),
+  ('Q0144', '春猿火'),
+  ('Q0145', '春猿火'),
+  ('Q0146', '春猿火'),
+  ('Q0147', '春猿火'),
+  ('Q0148', '幸祜'),
+  ('Q0149', '幸祜'),
+  ('Q0150', '幸祜'),
+  ('Q0151', '幸祜'),
+  ('Q0152', '幸祜'),
+  ('Q0153', '幸祜'),
+  ('Q0154', '幸祜'),
+  ('Q0155', '幸祜'),
+  ('Q0156', '幸祜'),
+  ('Q0157', '幸祜'),
+  ('Q0158', '幸祜'),
+  ('Q0159', 'ヰ世界情緒'),
+  ('Q0159', '幸祜'),
+  ('Q0160', 'ヰ世界情緒'),
+  ('Q0160', '幸祜'),
+  ('Q0160', '春猿火'),
+  ('Q0161', '幸祜'),
+  ('Q0161', '春猿火'),
+  ('Q0162', '幸祜'),
+  ('Q0163', '幸祜'),
+  ('Q0164', '幸祜'),
+  ('Q0165', '幸祜'),
+  ('Q0166', '幸祜');
+
 -- Resolve actual IDs, including when other data already exists.
 -- Scalar lookups fail safely if several rows match the same artist or event.
-LOCK TABLE public.artists, public.events IN SHARE ROW EXCLUSIVE MODE;
+LOCK TABLE public.artists, public.events, public.songs IN SHARE ROW EXCLUSIVE MODE;
 UPDATE seed_artists s SET person_id = (
     SELECT a.person_id FROM public.artists a WHERE a.stage_name = s.stage_name
 );
@@ -732,21 +992,52 @@ BEGIN
         ) credits
         WHERE t.code = show_row.code;
 
-        INSERT INTO public.events (name, starts_at, ends_at, location, description)
+        INSERT INTO public.events (name, starts_at, ends_at, location, description, status_id)
         VALUES (show_row.name, show_row.starts_at, show_row.ends_at, show_row.location,
-                'Concert · End time may be approximate.' || chr(10) || 'Setlist' || chr(10) || setlist)
+                'Concert · End time may be approximate.' || chr(10) || 'Setlist' || chr(10) || setlist,
+                (SELECT id FROM public.event_status WHERE status = 'Completed'))
         RETURNING id INTO new_id;
         UPDATE seed_events SET event_id = new_id WHERE code = show_row.code;
     END LOOP;
 END
 $seed$;
 
-INSERT INTO public.event_participants (event_id, person_id, role)
-SELECT e.event_id, a.person_id, 'Performer'
+INSERT INTO public.event_participants (event_id, person_id, role_id)
+SELECT e.event_id, a.person_id, (SELECT id FROM public.roles WHERE name = 'Performer')
 FROM seed_cast c
 JOIN seed_events e USING (code)
 JOIN seed_artists a USING (stage_name)
-ON CONFLICT (event_id, person_id, role) DO NOTHING;
+ON CONFLICT (event_id, person_id, role_id) DO NOTHING;
+
+INSERT INTO public.person_roles (person_id, role_id)
+SELECT a.person_id, r.id FROM seed_artists a
+JOIN public.roles r ON r.name = 'Performer'
+ON CONFLICT (person_id, role_id) DO NOTHING;
+
+-- Use source identifiers rather than titles, which can repeat.
+CREATE TEMP TABLE seed_song_ids (
+    code text PRIMARY KEY REFERENCES seed_songs, song_id bigint NOT NULL UNIQUE
+) ON COMMIT DROP;
+
+INSERT INTO public.songs (name, additional_notes)
+SELECT s.title, concat_ws(chr(10), '[Yohaku demo ' || s.code || ']', s.notes)
+FROM seed_songs s
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.songs t
+    WHERE split_part(t.additional_notes, chr(10), 1) = '[Yohaku demo ' || s.code || ']'
+);
+
+INSERT INTO seed_song_ids
+SELECT s.code, t.id FROM seed_songs s JOIN public.songs t
+ON split_part(t.additional_notes, chr(10), 1) = '[Yohaku demo ' || s.code || ']';
+
+-- dev names the song role column "role"; calendar uses "role_id".
+INSERT INTO public.song_artists (song_id, person_id, role)
+SELECT m.song_id, a.person_id, r.id
+FROM seed_song_credits c JOIN seed_song_ids m USING (code)
+JOIN seed_artists a USING (stage_name)
+JOIN public.roles r ON r.name = 'Performer'
+ON CONFLICT DO NOTHING;
 
 -- Preview the seven events and their performers in Japan time.
 SELECT e.starts_at, e.name, string_agg(a.stage_name, ', ' ORDER BY a.stage_name) AS performers
@@ -754,7 +1045,7 @@ FROM seed_cast c
 JOIN seed_events e USING (code)
 JOIN seed_artists a USING (stage_name)
 JOIN public.event_participants ep
-  ON ep.event_id = e.event_id AND ep.person_id = a.person_id AND ep.role = 'Performer'
+  ON ep.event_id = e.event_id AND ep.person_id = a.person_id AND ep.role_id = (SELECT id FROM public.roles WHERE name = 'Performer')
 GROUP BY e.starts_at, e.name
 ORDER BY e.starts_at;
 

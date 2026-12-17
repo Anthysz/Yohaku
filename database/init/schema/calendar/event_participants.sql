@@ -6,5 +6,5 @@ CREATE TABLE event_participants (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-  PRIMARY KEY (event_id, person_id, role)
+  PRIMARY KEY (event_id, person_id, role_id)
 );
