@@ -1,0 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
+CREATE TABLE people (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+);

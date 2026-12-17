@@ -1,0 +1,23 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgresql
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: schedule
+      POSTGRES_DB: schedule
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - ./data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d monogatari"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,5 @@
+-- SPDX-License-Identifier: MPL-2.0
+CREATE TABLE genres (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE CHECK (btrim(name) <> '')
+)
