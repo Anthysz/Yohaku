@@ -29,7 +29,14 @@ jobs:
         node: [22, 24]
 
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format. Older versions of the
+      # checkout action create a SHA-1 repository first and then fail with
+      # "couldn't find remote ref <64-character id>". GIT_DEFAULT_HASH makes that
+      # first step SHA-256 too. It can be removed once the checkout version in
+      # use handles SHA-256 repositories itself.
+      - uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       # Reads the pnpm version from "packageManager" in package.json.
       - uses: pnpm/action-setup@v4
