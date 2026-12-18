@@ -2,3 +2,4 @@
 
 export * from "./types.js";
 export { validateTimeRange, validateParticipant, validateSchedule } from "./validation.js";
+export { normalizeDateTime } from "./datetime.js";

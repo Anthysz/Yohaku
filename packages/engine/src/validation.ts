@@ -6,28 +6,31 @@ import type {
   TimeRange,
   ValidationError
 } from "./types.js";
+import { CALENDAR_STATUSES } from "./types.js";
+import { parseDateTime } from "./datetime.js";
 
 export function validateTimeRange(
   range: TimeRange,
   detailed = false
 ): boolean | ValidationError[] {
-  const start = Date.parse(range.startsAt);
-  const end = Date.parse(range.endsAt);
-  if (!detailed) return start < end;
+  const start = parseDateTime(range.startsAt);
+  const end = parseDateTime(range.endsAt);
+  if (!detailed)
+    return start !== null && end !== null && start < end;
   const errors: ValidationError[] = [];
-  if (Number.isNaN(start))
+  if (start === null)
     errors.push({
       path: ["startsAt"],
       code: "INVALID_START_TIME",
       message: "Start time is invalid."
     });
-  if (Number.isNaN(end))
+  if (end === null)
     errors.push({
       path: ["endsAt"],
       code: "INVALID_END_TIME",
       message: "End time is invalid."
     });
-  if (start >= end)
+  if (start !== null && end !== null && start >= end)
     errors.push({
       path: ["endsAt"],
       relatedPath: ["startsAt"],
@@ -42,10 +45,10 @@ export function validateParticipant(
   participant: Participant,
   detailed = false
 ): boolean | ValidationError[] {
-  const errors: ValidationError[] = [];
   const personId = participant.personId.trim();
   const roleId   = participant.roleId.trim();
   if (!detailed) return personId !== "" && roleId !== "";
+  const errors: ValidationError[] = [];
   if (personId === "")
     errors.push({
       path: ["personId"],
@@ -66,6 +69,41 @@ export function validateSchedule(
   detailed = false
 ): boolean | ValidationError[] {
   const errors: ValidationError[] = [];
+  
+  if (event.id.trim() === "") {
+    if (!detailed) return false;
+    errors.push({
+      code: "EMPTY_EVENT_ID",
+      message: "Event ID cannot be empty.",
+      path: ["id"]
+    })
+  }
+  if (event.name.trim() === "") {
+    if (!detailed) return false;
+    errors.push({
+      code: "EMPTY_EVENT_NAME",
+      message: "Event name cannot be empty.",
+      path: ["name"]
+    })
+  }
+  if (!CALENDAR_STATUSES.includes(event.status)) {
+    if (!detailed) return false;
+    errors.push({
+      code: "INVALID_STATUS",
+      message: "Event status is invalid.",
+      path: ["status"],
+      context: { status: event.status }
+    });
+  }
+  if (event.location?.trim() === "") {
+    if (!detailed) return false;
+  
+    errors.push({
+      code: "EMPTY_LOCATION",
+      message: "Location cannot be blank when provided.",
+      path: ["location"]
+    });
+  }
 
   const timeResult = validateTimeRange(event, detailed);
 
@@ -97,7 +135,6 @@ export function validateSchedule(
 
     if (originalIndex !== undefined) {
       if (!detailed) return false;
-
       errors.push({
         code: "DUPLICATE_PARTICIPANT",
         message: "A participant cannot have the same role more than once.",
@@ -109,6 +146,5 @@ export function validateSchedule(
     }
     seen.set(key, index);
   }
-
   return detailed ? errors : errors.length === 0;
 }
