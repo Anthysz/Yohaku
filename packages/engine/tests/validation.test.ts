@@ -198,6 +198,28 @@ describe("validateTimeRange", () => {
   });
 });
 
+describe("validateTimeRange with mixed zones", () => {
+  it("accepts a range whose end reads earlier on the clock but is later in time", () => {
+    // 18:00 JST = 09:00Z, 17:30 WIB = 10:30Z
+    expect(
+      validateTimeRange({
+        startsAt: "2026-12-18T18:00:00+09:00",
+        endsAt: "2026-12-18T17:30:00+07:00"
+      })
+    ).toBe(true);
+  });
+
+  it("rejects a range whose end reads later on the clock but is earlier in time", () => {
+    // 18:00 WIB = 11:00Z, 18:30 JST = 09:30Z
+    expect(
+      validateTimeRange({
+        startsAt: "2026-12-18T18:00:00+07:00",
+        endsAt: "2026-12-18T18:30:00+09:00"
+      })
+    ).toBe(false);
+  });
+});
+
 // ---------- validateParticipant ----------
 
 describe("validateParticipant", () => {
