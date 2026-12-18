@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
+export const CONFLICT_CODES = [
+  "PARTICIPANT_TIME_CONFLICT"
+] as const;
+
+export type ConflictCode = (typeof CONFLICT_CODES)[number];
+
 export const CALENDAR_STATUSES = [
   "Scheduled",
   "Ongoing",
@@ -55,9 +61,17 @@ export interface CalendarEvent extends TimeRange {
   participants: Participant[];
 }
 
+export interface EventConflict {
+  code: ConflictCode;
+  eventId: string;
+  eventName: string;
+  participantIds: string[];
+  timeRange: TimeRange;
+  overlap: TimeRange;
+}
+
 export interface ConflictResult {
   hasConflict: boolean;
-  conflictingEvents: CalendarEvent[];
-  conflictingParticipants: Participant[];
-  reason?: string;
+  eventId: string;
+  conflicts: EventConflict[];
 }
