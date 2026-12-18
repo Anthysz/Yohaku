@@ -2,8 +2,13 @@
 
 > Protect time. Preserve creativity.
 
-An open-source scheduling and workload management application
-designed for artists, managers, and creative production teams.
+Yohaku is an open-source scheduling project for artists and creative teams.
+Its TypeScript engine detects when the same person is booked for overlapping
+events, even if their roles or time zones differ.
+
+**Early development.** You can [try the engine](#try-the-engine) locally.
+The PostgreSQL schema is available separately. The web app currently shows
+a placeholder page. Calendar editing and workload monitoring are planned.
 
 ## Motivation
 
@@ -28,36 +33,68 @@ As I continue learning, the project will evolve alongside my
 understanding of software engineering. Feedback, constructive
 criticism, and contributions are always welcome.
 
-## Features
+## Try the engine
 
-### Implemented
+Use Node.js 24 and pnpm 12.29.0 from the repository root. The engine runs
+without a database or a web server.
 
-- Relational database foundation
-- Artist and staff profiles
-- Team membership management
-- Event and participant data structures
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:engine
+pnpm --filter @yohaku/engine test
+```
 
-### Planned
+The following example uses the local [`@yohaku/engine`](./packages/engine)
+workspace package. Paste it into a terminal from the repository root after
+building the engine.
 
-- Interactive calendar
-- Schedule conflict detection
-- Workload monitoring
-- Rest period management
-- Schedule recommendations
-- Modification history and restoration
-- Configurable storage backends
-- English and Japanese localization
-- Cross-platform support
+```sh
+node --input-type=module <<'JS'
+import { checkConflicts, validateSchedule } from "@yohaku/engine";
 
-## Technology Stack
+const recording = {
+  id: "recording",
+  name: "Recording",
+  status: "Scheduled",
+  startsAt: "2026-12-18T10:00:00Z",
+  endsAt: "2026-12-18T12:00:00Z",
+  participants: [{ personId: "p1", roleId: "singer" }]
+};
 
-| Component | Technology |
-| ----------- | ------------ |
-| Frontend | Next.js, TypeScript |
-| Backend | Next.js |
-| Database | PostgreSQL |
-| Infrastructure | Docker |
-| Future native application | Rust, Tauri |
+const rehearsal = {
+  ...recording,
+  id: "rehearsal",
+  name: "Rehearsal",
+  startsAt: "2026-12-18T20:30:00+09:00",
+  endsAt: "2026-12-18T22:00:00+09:00"
+};
+
+if ([recording, rehearsal].every(event => validateSchedule(event))) {
+  console.log(checkConflicts(rehearsal, [recording], true).conflicts);
+}
+JS
+```
+
+The rehearsal starts at 11:30 UTC. The result identifies `p1` and a
+30-minute overlap with the recording, from 11:30 to 12:00 UTC.
+
+### Scheduling rules
+
+- Use timestamps with seconds and an explicit UTC designator (`Z`) or numeric offset.
+- Validate each event before checking conflicts. Pass `true` as the final argument
+  to either function for detailed results.
+- Events can run back to back. A conflict requires shared time and a shared person.
+- Cancelled events are skipped. When editing an event, its existing ID is skipped too.
+- Detailed results identify the people involved in each conflict and the overlap in UTC.
+
+## Project structure
+
+| Component | Current state |
+| --- | --- |
+| [Scheduling engine](./packages/engine/src) | TypeScript validation, UTC normalization and participant conflict detection |
+| [Automated tests](./packages/engine/tests) | Vitest examples, boundary cases and randomized comparisons with a reference implementation |
+| [Database](./database/init) | PostgreSQL schema and sample data for people, teams, events and music |
+| [Web app](./app) | Next.js starter with PostgreSQL connection configuration |
 
 ## Database Schema
 
@@ -75,23 +112,15 @@ criticism, and contributions are always welcome.
   <i>Entity Relationship Diagram (ERD) — PostgreSQL</i>
 </p>
 
-## Development Status
-
-Early development. The project is currently focused on
-database architecture and core scheduling functionality.
-
 ## Roadmap
 
-- [x] PostgreSQL database foundation
-- [x] Core scheduling schema
-- [ ] Database queries and validation
-- [ ] Backend implementation
-- [ ] Calendar interface
-- [ ] Conflict detection
-- [ ] Workload management
-- [ ] Browser-based demonstration
-- [ ] Stable web release
-- [ ] Native applications
+- [x] PostgreSQL schema and sample data
+- [x] Standalone scheduling engine with event validation and conflict detection
+- [x] Automated engine tests
+- [ ] Retrieve events and participants from PostgreSQL and map them to engine inputs
+- [ ] Show a scheduling conflict in the browser
+- [ ] Create and edit events in the calendar
+- [ ] Add workload monitoring and rest-period warnings
 
 ## License
 
@@ -114,7 +143,7 @@ Before contributing, please read the [Contributing Guidelines](./CONTRIBUTING.md
 for information about the development workflow, commit conventions,
 and pull request requirements.
 
-### Getting Started
+### Submitting a change
 
 1. Fork the repository.
 2. Create a new branch from `dev`.
@@ -126,7 +155,7 @@ and pull request requirements.
 
 | Branch | Purpose |
 | -------- | --------- |
-| `main` | Stable releases |
+| `main` | Stable project milestones |
 | `dev` | Active development |
 
 ### AI-Assisted Development
@@ -146,7 +175,7 @@ for the following purposes:
 - Code review and debugging assistance
 - Researching development best practices
 - Documentation and sample data generation
-- Test Cases
+- Implementation assistance and test case generation
 
 The author retains responsibility for design decisions,
 implementation, testing, and maintenance.
