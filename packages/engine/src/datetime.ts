@@ -8,6 +8,9 @@ export function parseDateTime(value: string): number | null {
 
   const timestamp = Date.parse(value);
   if (Number.isNaN(timestamp)) return null;
+  
+  const utcYear = new Date(timestamp).getUTCFullYear();
+  if (utcYear < 1000 || utcYear > 9999) return null;
 
   const [year, month, day] = value
     .slice(0, 10)
