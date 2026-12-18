@@ -146,6 +146,7 @@ for the following purposes:
 - Code review and debugging assistance
 - Researching development best practices
 - Documentation and sample data generation
+- Test Cases
 
 The author retains responsibility for design decisions,
 implementation, testing, and maintenance.
