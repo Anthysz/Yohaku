@@ -18,3 +18,7 @@ export {
   getSharedParticipants,
   checkConflicts
 } from "./conflict.js";
+
+export {
+  checkRest
+} from "./rest.js"

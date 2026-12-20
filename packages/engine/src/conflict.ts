@@ -61,6 +61,24 @@ export function getSharedParticipants(
 export function checkConflicts(
   event: CalendarEvent,
   existingEvents: CalendarEvent[],
+  detailed: true
+): ConflictResult;
+
+export function checkConflicts(
+  event: CalendarEvent,
+  existingEvents: CalendarEvent[],
+  detailed?: false
+): boolean;
+
+export function checkConflicts(
+  event: CalendarEvent,
+  existingEvents: CalendarEvent[],
+  detailed: boolean
+): boolean | ConflictResult;
+
+export function checkConflicts(
+  event: CalendarEvent,
+  existingEvents: CalendarEvent[],
   detailed = false
 ): boolean | ConflictResult {
   const result: ConflictResult = {

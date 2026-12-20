@@ -75,3 +75,17 @@ export interface ConflictResult {
   eventId: string;
   conflicts: EventConflict[];
 }
+
+export interface RestViolation {
+  code: "INSUFFICIENT_REST";
+  personId: string;
+  previousEventId: string;
+  nextEventId: string;
+  actualRestMinutes: number;
+  minimumRestMinutes: number;
+}
+
+export interface RestResult {
+  hasViolation: boolean;
+  violations: RestViolation[];
+}

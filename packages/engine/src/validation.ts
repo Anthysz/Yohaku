@@ -11,6 +11,21 @@ import { parseDateTime } from "./datetime.js";
 
 export function validateTimeRange(
   range: TimeRange,
+  detailed: true
+): ValidationError[];
+
+export function validateTimeRange(
+  range: TimeRange,
+  detailed?: false
+): boolean;
+
+export function validateTimeRange(
+  range: TimeRange,
+  detailed: boolean
+): boolean | ValidationError[];
+
+export function validateTimeRange(
+  range: TimeRange,
   detailed = false
 ): boolean | ValidationError[] {
   const start = parseDateTime(range.startsAt);
@@ -43,6 +58,21 @@ export function validateTimeRange(
 
 export function validateParticipant(
   participant: Participant,
+  detailed: true
+): ValidationError[];
+
+export function validateParticipant(
+  participant: Participant,
+  detailed?: false
+): boolean;
+
+export function validateParticipant(
+  participant: Participant,
+  detailed: boolean
+): boolean | ValidationError[];
+
+export function validateParticipant(
+  participant: Participant,
   detailed = false
 ): boolean | ValidationError[] {
   const personId = participant.personId.trim();
@@ -63,6 +93,21 @@ export function validateParticipant(
     })
   return errors;
 }
+
+export function validateSchedule(
+  event: CalendarEvent,
+  detailed: true
+): ValidationError[];
+
+export function validateSchedule(
+  event: CalendarEvent,
+  detailed?: false
+): boolean;
+
+export function validateSchedule(
+  event: CalendarEvent,
+  detailed: boolean
+): boolean | ValidationError[];
 
 export function validateSchedule(
   event: CalendarEvent,
