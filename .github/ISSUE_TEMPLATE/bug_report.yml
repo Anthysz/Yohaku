@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MPL-2.0
+
+name: Bug report
+description: Something behaves wrongly, crashes, or doesn't match the documentation.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. A small, specific report is the easiest to fix.
+
+        For questions or ideas, please use [Discussions](https://github.com/Anthysz/Yohaku/discussions) instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part is affected?
+      options:
+        - Scheduling engine (packages/engine)
+        - Database (schema or seed data)
+        - Web app
+        - CI or build
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem in a few sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps or code to reproduce
+      description: |
+        The smaller the better. For engine bugs, the exact events and the call you made are ideal.
+        Use ISO timestamps with an offset, like `2026-12-18T18:30:00+09:00`.
+      placeholder: |
+        const result = checkConflicts(newEvent, existingEvents, true);
+      render: typescript
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Output, error message or stack trace
+      description: Paste it as text, not a screenshot.
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The commit hash or branch you are on (`git rev-parse --short HEAD`).
+      placeholder: "dev, 5dcfd4a"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Node.js version and pnpm version.
+      placeholder: "Windows 11, Node 24.1.0, pnpm 12.29.0"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this isn't a duplicate.
+          required: true
+        - label: I removed passwords, tokens and `.env` values from everything I pasted.
+          required: true
