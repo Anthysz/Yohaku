@@ -1,14 +1,18 @@
 <p align="center">
   <a href="https://cpk-logo-maker.rnarron.workers.dev/">
-    <img
-      src="./docs/images/icon.svg"
-      alt="icon"
-      width="100%"
-    />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./docs/images/icon-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./docs/images/icon.svg">
+      <img
+        src="./docs/images/icon.svg"
+        alt="Yohaku 余白 — Protect time, preserve creativity"
+        width="500"
+      />
+    </picture>
   </a>
 </p>
 
-[![CI](https://github.com/Anthysz/Yohaku/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Anthysz/Yohaku/actions/workflows/ci.yml)
+[![CI](https://github.com/Anthysz/Yohaku/actions/workflows/CI.yml/badge.svg?branch=dev)](https://github.com/Anthysz/Yohaku/actions/workflows/CI.yml)
 
 Yohaku is an open-source scheduling project for artists and creative teams.
 Its TypeScript engine detects when the same person is booked for overlapping
