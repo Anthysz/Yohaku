@@ -1,14 +1,24 @@
-# Yohaku — 余白
+<p align="center">
+  <a href="https://cpk-logo-maker.rnarron.workers.dev/">
+    <img
+      src="./docs/images/icon.svg"
+      alt="icon"
+      width="100%"
+    />
+  </a>
+</p>
 
-> Protect time. Preserve creativity.
+[![CI](https://github.com/Anthysz/Yohaku/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Anthysz/Yohaku/actions/workflows/ci.yml)
 
 Yohaku is an open-source scheduling project for artists and creative teams.
 Its TypeScript engine detects when the same person is booked for overlapping
-events, even if their roles or time zones differ.
+events, even if their roles or time zones differ, and checks that people get
+enough rest between bookings.
 
 **Early development.** You can [try the engine](#try-the-engine) locally.
 The PostgreSQL schema is available separately. The web app currently shows
-a placeholder page. Calendar editing and workload monitoring are planned.
+a placeholder page. Calendar editing and workload monitoring in the app are
+planned.
 
 ## Motivation
 
@@ -44,9 +54,11 @@ pnpm run build:engine
 pnpm --filter @yohaku/engine test
 ```
 
-The following example uses the local [`@yohaku/engine`](./packages/engine)
-workspace package. Paste it into a terminal from the repository root after
+The following examples use the local [`@yohaku/engine`](./packages/engine)
+workspace package. Paste them into a terminal from the repository root after
 building the engine.
+
+### Detect a conflict
 
 ```sh
 node --input-type=module <<'JS'
@@ -78,21 +90,65 @@ JS
 The rehearsal starts at 11:30 UTC. The result identifies `p1` and a
 30-minute overlap with the recording, from 11:30 to 12:00 UTC.
 
+### Check rest between bookings
+
+```sh
+node --input-type=module <<'JS'
+import { checkRest } from "@yohaku/engine";
+
+const rehearsal = {
+  id: "rehearsal",
+  name: "Rehearsal",
+  status: "Scheduled",
+  startsAt: "2026-12-18T11:30:00Z",
+  endsAt: "2026-12-18T13:00:00Z",
+  participants: [{ personId: "p1", roleId: "singer" }]
+};
+
+const interview = {
+  ...rehearsal,
+  id: "interview",
+  name: "Interview",
+  startsAt: "2026-12-18T22:20:00+09:00",
+  endsAt: "2026-12-18T23:00:00+09:00"
+};
+
+console.log(checkRest([rehearsal, interview], 30, true).violations);
+JS
+```
+
+The interview starts at 13:20 UTC, 20 minutes after the rehearsal ends. With a
+30-minute minimum, the result reports one violation for `p1` with 20 minutes of rest.
+
 ### Scheduling rules
 
 - Use timestamps with seconds and an explicit UTC designator (`Z`) or numeric offset.
-- Validate each event before checking conflicts. Pass `true` as the final argument
-  to either function for detailed results.
+- Validate each event before checking conflicts or rest. Invalid data throws an error.
+- `validateSchedule`, `checkConflicts` and `checkRest` return a boolean by default.
+  Pass `true` as the final argument for a detailed, typed result.
+
+**Conflicts**
+
 - Events can run back to back. A conflict requires shared time and a shared person.
 - Cancelled events are skipped. When editing an event, its existing ID is skipped too.
 - Detailed results identify the people involved in each conflict and the overlap in UTC.
+
+**Rest**
+
+- `checkRest(events, minimumRestMinutes)` measures, for each person, the gap between
+  the end of one booking and the start of the next.
+- A gap shorter than the minimum is a violation. A gap equal to the minimum is fine.
+- Back-to-back events have zero rest, so they only pass when the minimum is 0.
+- Overlapping events count as zero rest. The overlap itself is reported by `checkConflicts`.
+- Cancelled events are skipped.
 
 ## Project structure
 
 | Component | Current state |
 | --- | --- |
-| [Scheduling engine](./packages/engine/src) | TypeScript validation, UTC normalization and participant conflict detection |
-| [Automated tests](./packages/engine/tests) | Vitest examples, boundary cases and randomized comparisons with a reference implementation |
+| [Scheduling engine](./packages/engine/src) | TypeScript validation, UTC normalization, participant conflict detection and rest-period checks |
+| [Automated tests](./packages/engine/tests) | Vitest examples, boundary cases and randomized comparisons with reference implementations |
+| [Continuous integration](./.github/workflows/ci.yml) | GitHub Actions workflow that builds, tests, type-checks and lints the project |
 | [Database](./database/init) | PostgreSQL schema and sample data for people, teams, events and music |
 | [Web app](./app) | Next.js starter with PostgreSQL connection configuration |
 
@@ -115,12 +171,13 @@ The rehearsal starts at 11:30 UTC. The result identifies `p1` and a
 ## Roadmap
 
 - [x] PostgreSQL schema and sample data
-- [x] Standalone scheduling engine with event validation and conflict detection
+- [x] Standalone scheduling engine with event validation, conflict detection and rest checks
 - [x] Automated engine tests
 - [ ] Retrieve events and participants from PostgreSQL and map them to engine inputs
 - [ ] Show a scheduling conflict in the browser
+- [ ] Suggest free time slots where everyone is available and rested
 - [ ] Create and edit events in the calendar
-- [ ] Add workload monitoring and rest-period warnings
+- [ ] Show rest-period warnings and workload monitoring in the app
 
 ## License
 
@@ -142,6 +199,13 @@ feature suggestions, documentation improvements, or code contributions.
 Before contributing, please read the [Contributing Guidelines](./CONTRIBUTING.md)
 for information about the development workflow, commit conventions,
 and pull request requirements.
+
+### Questions, ideas and bugs
+
+- Questions and ideas are welcome in [Discussions](https://github.com/Anthysz/Yohaku/discussions).
+- Bug reports and concrete feature requests belong in
+  [Issues](https://github.com/Anthysz/Yohaku/issues). The issue forms ask for the
+  details that help most, such as the events you used and the call you made.
 
 ### Submitting a change
 
